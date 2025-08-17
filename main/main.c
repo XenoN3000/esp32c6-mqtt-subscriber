@@ -8,6 +8,7 @@
 #include <mqtt_client.h>
 #include <esp_rom_sys.h>
 #include <nvs_flash.h>
+#include <driver/gpio.h>
 
 #include "main.h"
 #include "gpio_config.h"
@@ -17,8 +18,7 @@
 
 const char *TAG = "MAIN_APP";
 
-extern  EventGroupHandle_t s_wifi_event_group;
-
+extern EventGroupHandle_t s_wifi_event_group;
 
 
 void app_main(void) {
@@ -51,6 +51,41 @@ void app_main(void) {
 }
 
 
+void led_on() {
+    gpio_set_level(LED_PIN, HIGH);
+}
+
+void led_off() {
+    gpio_set_level(LED_PIN, LOW);
+}
+
+void MqttConfiguration(esp_mqtt_client_config_t *mqttConfig) {
+    *mqttConfig = (esp_mqtt_client_config_t) {
+            .broker ={
+                    .address= {
+                            .uri = MQTT_BROKER_URI,
+                            .port = MQTT_BROKER_PORT,
+                    }
+            }
+    };
+}
+
+void OnNewEventData(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle) {
+    printf("Received data:\r\n topic=%.*s\r\n data=%.*s\r\n",
+           eventHandle->topic_len, eventHandle->topic,
+           eventHandle->data_len, eventHandle->data);
+
+    if (strncmp(eventHandle->data, "ON", eventHandle->data_len) == 0) {
+        led_on();
+    } else if (strncmp(eventHandle->data, "OFF", eventHandle->data_len) == 0) {
+        led_off();
+    }
+}
 
 
+void OnMQTTDeviceConnected(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle) {
 
+    esp_mqtt_client_subscribe(clientHandle, "/topic/esp/device_control", 0);
+    ESP_LOGI(TAG, "Subscribed to /topic/esp/device_control");
+
+}

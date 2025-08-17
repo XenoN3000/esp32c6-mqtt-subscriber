@@ -22,9 +22,25 @@
 
 void mqtt_app_start();
 
-void led_on();
+void MqttConfiguration(esp_mqtt_client_config_t *mqttConfig);
 
-void led_off();
+void OnMQTTDeviceConnected(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
+
+void OnMQTTBeforeDeviceConnected(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
+
+void OnMQTTDeviceDisconnected(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
+
+void OnSubscribeEvent(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
+
+void OnUnSubscribeEvent(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
+
+void OnPublishedEvent(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
+
+void OnNewEventData(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
+
+void OnErrorEvent(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
+
+void DefaultEvent(esp_mqtt_event_handle_t eventHandle, esp_mqtt_client_handle_t clientHandle);
 
 
 #endif //MQTT_SUBSCRIBER_ESP32_MQTT_SUBSCRIBER_ESP32_H

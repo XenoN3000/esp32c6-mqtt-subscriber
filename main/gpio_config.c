@@ -3,7 +3,6 @@
 //
 
 
-#include <driver/gpio.h>
 
 #include "gpio_config.h"
 #include "err_handle.h"

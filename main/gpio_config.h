@@ -5,6 +5,14 @@
 #ifndef MQTT_SUBSCRIBER_ESP32_GPIO_CONFIG_H
 #define MQTT_SUBSCRIBER_ESP32_GPIO_CONFIG_H
 
+#include <driver/gpio.h>
+#include <driver/gpio.h>
+
+#ifndef GPIO
+#include <driver/gpio.h>
+#endif
+
+
 #ifndef LED_PIN
 #define LED_PIN GPIO_NUM_2
 #endif

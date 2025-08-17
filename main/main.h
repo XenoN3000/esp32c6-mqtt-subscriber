@@ -6,4 +6,9 @@
 #define MQTT_SUBSCRIBER_ESP32_MAIN_H
 
 
+void led_on();
+
+void led_off();
+
+
 #endif //MQTT_SUBSCRIBER_ESP32_MAIN_H
